@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Double Life Closet — Mix, Match, Slay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple-deep:#2A0A4A;
+    --purple:#5B1FA8;
+    --hotpink:#FF1F8F;
+    --pink-bright:#FF4FB8;
+    --cyan:#00D9E0;
+    --gold:#FFD400;
+    --paper:#FFF8EC;
+    --ink:#2A0A4A;
+    --shadow: 0 18px 40px rgba(20,0,40,0.45);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(circle at 15% -5%, rgba(255,79,184,0.35), transparent 45%),
+      radial-gradient(circle at 90% 10%, rgba(0,217,224,0.25), transparent 40%),
+      linear-gradient(160deg, var(--purple-deep) 0%, #3a1166 55%, var(--purple-deep) 100%);
+    color: var(--paper);
+    font-family:'Poppins', sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  /* ===== sparkle bg ===== */
+  .sparkle-layer{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,.7) 0, transparent 50%),
+      radial-gradient(2px 2px at 80% 10%, rgba(255,255,255,.55) 0, transparent 50%),
+      radial-gradient(1.5px 1.5px at 60% 75%, rgba(255,255,255,.55) 0, transparent 50%),
+      radial-gradient(2px 2px at 30% 88%, rgba(255,255,255,.45) 0, transparent 50%),
+      radial-gradient(1.5px 1.5px at 92% 60%, rgba(255,255,255,.55) 0, transparent 50%),
+      radial-gradient(1.5px 1.5px at 45% 40%, rgba(255,255,255,.4) 0, transparent 50%),
+      radial-gradient(2px 2px at 15% 55%, rgba(255,212,0,.6) 0, transparent 50%),
+      radial-gradient(2px 2px at 70% 35%, rgba(0,217,224,.55) 0, transparent 50%),
+      radial-gradient(1.5px 1.5px at 50% 12%, rgba(255,79,184,.55) 0, transparent 50%),
+      radial-gradient(2px 2px at 85% 85%, rgba(255,212,0,.5) 0, transparent 50%),
+      radial-gradient(1.5px 1.5px at 5% 75%, rgba(0,217,224,.45) 0, transparent 50%),
+      radial-gradient(2px 2px at 38% 65%, rgba(255,79,184,.4) 0, transparent 50%);
+    background-size: 100% 100%;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{ from{opacity:.45;} to{opacity:1;} }
+
+  /* ===== floating glitter confetti + mini disco balls ===== */
+  .decor-layer{ position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .confetti-bit{
+    position:absolute; top:-5%; border-radius:2px;
+    animation-name: confetti-fall; animation-timing-function: linear; animation-iteration-count: infinite;
+    opacity:.85;
+  }
+  @keyframes confetti-fall{
+    0%{ transform: translateY(-10vh) rotate(0deg); opacity:0; }
+    8%{ opacity:.9; }
+    92%{ opacity:.9; }
+    100%{ transform: translateY(112vh) rotate(360deg); opacity:0; }
+  }
+  .mini-ball{
+    position:absolute; border-radius:50%;
+    background: radial-gradient(circle at 32% 28%, #fff, #cdb8ff 45%, #5B1FA8 100%);
+    box-shadow: 0 0 14px rgba(255,255,255,0.55), 0 8px 18px rgba(0,0,0,0.4);
+    animation-name: mini-bob; animation-timing-function: ease-in-out; animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+  .mini-ball::before{
+    content:''; position:absolute; inset:0; border-radius:50%;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 3px, rgba(42,10,74,0.25) 3px 4px),
+      repeating-linear-gradient(-45deg, transparent 0 3px, rgba(42,10,74,0.18) 3px 4px);
+  }
+  @keyframes mini-bob{ from{ transform: translateY(-10px) rotate(-6deg);} to{ transform: translateY(10px) rotate(6deg);} }
+  .twirl-star{
+    position:absolute; animation-name: star-twirl; animation-timing-function: ease-in-out; animation-iteration-count: infinite;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  @keyframes star-twirl{
+    0%,100%{ transform: rotate(0deg) scale(0.85); opacity:.55; }
+    50%{ transform: rotate(180deg) scale(1.15); opacity:1; }
+  }
+
+  /* ===== diagonal ribbon banner ===== */
+  .ribbon{
+    position:absolute; top: 38px; right:-110px;
+    width:420px; padding: 10px 0; text-align:center;
+    background: linear-gradient(95deg, var(--cyan), #19a7ff);
+    color: var(--purple-deep);
+    font-family:'Baloo 2', sans-serif; font-weight:800;
+    font-size: 1rem; letter-spacing:2px;
+    transform: rotate(28deg);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    z-index:3;
+  }
+
+  /* ===== header / hero ===== */
+  header{
+    position:relative; z-index:2; overflow:hidden;
+    text-align:center;
+    padding: 56px 20px 30px;
+  }
+  .shooting-star-wrap{ position:relative; width:170px; height:110px; margin:0 auto 4px; animation: star-float 3.2s ease-in-out infinite; }
+  @keyframes star-float{ 0%,100%{ transform: translateY(0) rotate(-4deg);} 50%{ transform: translateY(-12px) rotate(4deg);} }
+  .shooting-star-wrap svg{ width:100%; height:100%; overflow:visible; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.4)); }
+  .star-body{ transform-origin: 132px 34px; animation: star-spin-twinkle 2.6s ease-in-out infinite; }
+  @keyframes star-spin-twinkle{ 0%,100%{ transform:scale(1) rotate(0deg);} 50%{ transform:scale(1.12) rotate(14deg);} }
+  .trail-dot{ animation: trail-twinkle 1.4s ease-in-out infinite; }
+  @keyframes trail-twinkle{ 0%,100%{ opacity:.3;} 50%{ opacity:1;} }
+  @keyframes glow-pulse{ from{ opacity:.55; transform:scale(0.92);} to{ opacity:1; transform:scale(1.08);} }
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  h1{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size: clamp(3.2rem, 8.5vw, 5.6rem);
+    line-height: 0.98;
+    background: linear-gradient(95deg, var(--gold), var(--hotpink) 55%, var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 70px rgba(255,31,143,0.3);
+  }
+  header p.sub{
+    margin-top:14px;
+    max-width: 560px;
+    margin-left:auto; margin-right:auto;
+    color: rgba(255,248,236,0.8);
+    font-size: 0.88rem;
+  }
+
+  /* ===== sticky nav pills ===== */
+  nav.tabbar{
+    position: sticky; top: 0; z-index: 20;
+    display:flex; justify-content:center; flex-wrap:wrap; gap:10px;
+    padding: 14px 16px;
+    background: rgba(20,4,46,0.78);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+  }
+  nav.tabbar a{
+    text-decoration:none;
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:.92rem;
+    letter-spacing:1px; text-transform:uppercase;
+    color: var(--paper);
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 2px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.04);
+    transition: all .2s ease;
+    clip-path: polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  }
+  nav.tabbar a:hover{ border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px) rotate(-2deg); }
+
+  /* ===== layout ===== */
+  .studio{
+    position:relative; z-index:2;
+    max-width: 1180px;
+    margin: 40px auto 0;
+    padding: 0 20px 100px;
+    display:grid;
+    grid-template-columns: 1fr 380px;
+    gap: 34px;
+    align-items:start;
+  }
+  @media (max-width: 920px){
+    .studio{ grid-template-columns: 1fr; }
+  }
+
+  /* ===== STAGE (preview) ===== */
+  .stage-wrap{
+    position: sticky; top: 84px;
+  }
+  @media (max-width: 920px){ .stage-wrap{ position:static; order:-1; margin-bottom: 10px; } }
+  .stage{
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,212,0,0.25), transparent 60%),
+      linear-gradient(180deg, #1c0840 0%, #120530 100%);
+    border-radius: 28px;
+    border: 3px solid var(--hotpink);
+    box-shadow: var(--shadow), inset 0 0 60px rgba(255,31,143,0.15);
+    padding: 22px 18px 26px;
+    text-align:center;
+    overflow:hidden;
+    position:relative;
+  }
+  .spotlight{
+    position:absolute; top:-40px; left:50%; transform:translateX(-50%);
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(255,255,255,0.25), transparent 70%);
+    pointer-events:none;
+    animation: glow-pulse 3s ease-in-out infinite alternate;
+  }
+  .stage-label{
+    font-family:'Caveat', cursive; font-size:1.4rem; color: var(--cyan);
+  }
+  .stage-title{
+    font-family:'Baloo 2', sans-serif; font-weight:800; font-size:1.5rem;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .mannequin{
+    width: 200px; height: 280px; margin: 6px auto 10px;
+    position:relative;
+  }
+  .mannequin svg{ width:100%; height:100%; overflow:visible; }
+  .stage-piecelist{
+    list-style:none; text-align:left;
+    background: rgba(255,255,255,0.06);
+    border-radius: 14px; padding: 14px 16px; margin-top: 6px;
+    font-size:.88rem; min-height: 40px;
+  }
+  .stage-piecelist li{
+    display:flex; justify-content:space-between; gap:10px;
+    padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.12);
+  }
+  .stage-piecelist li:last-child{ border-bottom:none; }
+  .stage-piecelist .role{ color: var(--cyan); font-weight:600; text-transform:uppercase; font-size:.7rem; letter-spacing:1px; }
+  .stage-piecelist .empty{ opacity:.55; font-style:italic; }
+  .accessory-chips{
+    display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; justify-content:center;
+  }
+  .accessory-chips span{
+    background: rgba(0,217,224,0.15); border:1px solid var(--cyan);
+    color: var(--cyan); font-size:.72rem; padding:4px 10px; border-radius:999px;
+  }
+  .go-btn{
+    margin-top:18px; width:100%; padding:14px;
+    border:none; border-radius:14px;
+    background: linear-gradient(95deg, var(--gold), var(--hotpink), var(--cyan), var(--gold));
+    background-size: 300% 100%;
+    color: var(--purple-deep);
+    font-family:'Baloo 2', sans-serif; font-weight:800; font-size:1.1rem; letter-spacing:1px;
+    cursor:pointer;
+    box-shadow: 0 14px 30px rgba(255,31,143,0.4);
+    transition: transform .15s ease;
+    animation: btn-shimmer 3.5s linear infinite;
+    position:relative; overflow:hidden;
+  }
+  @keyframes btn-shimmer{ from{ background-position: 0% 50%; } to{ background-position: 300% 50%; } }
+  .go-btn:hover{ transform: translateY(-2px) scale(1.02); }
+  .shuffle-row{ display:flex; gap:10px; margin-top:10px; }
+  .ghost-btn{
+    flex:1; padding: 10px; border-radius:12px;
+    border:1.5px solid rgba(255,255,255,0.3); background:transparent;
+    color: var(--paper); font-family:'Baloo 2', sans-serif; font-weight:600; font-size:.82rem;
+    cursor:pointer; transition: all .18s ease;
+  }
+  .ghost-btn:hover{ border-color: var(--cyan); color: var(--cyan); }
+
+  /* ===== RACKS ===== */
+  .rack-section{ margin-bottom: 46px; scroll-margin-top: 90px; }
+  .rack-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:16px; }
+  .rack-head .num{
+    font-family:'Baloo 2', sans-serif; font-weight:800; color: var(--purple-deep);
+    background: var(--gold); width:34px; height:34px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center; font-size:1rem;
+    transform: rotate(-6deg);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    animation: num-wiggle 3.2s ease-in-out infinite;
+  }
+  @keyframes num-wiggle{ 0%,100%{ transform: rotate(-6deg);} 50%{ transform: rotate(6deg) scale(1.08);} }
+  .rack-head h2::after{ content:' ✨'; }
+  .rack-head h2{
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:1.5rem; color: var(--paper);
+  }
+  .rack-head p{
+    color: rgba(255,248,236,0.6); font-size:.85rem; margin-left:auto;
+  }
+  .rack-rod{
+    height:5px; border-radius:4px; margin-bottom:18px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold), transparent);
+    box-shadow: 0 2px 12px rgba(255,212,0,0.5);
+  }
+  .swatch-grid{
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(118px,1fr));
+    gap: 14px;
+  }
+  .swatch{
+    background: linear-gradient(165deg, #fff, #fff4fa);
+    border-radius: 16px; padding: 12px 8px 10px;
+    text-align:center; cursor:pointer;
+    border: 3px solid transparent;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    color: var(--ink);
+  }
+  .swatch:hover{ transform: translateY(-4px); }
+  .swatch .hook{ width:10px; height:10px; border:2px solid var(--gold); border-bottom:none; border-radius:10px 10px 0 0; margin:0 auto 2px; }
+  .swatch .art{ width:70px; height:80px; margin: 2px auto 4px; }
+  .swatch .art svg{ width:100%; height:100%; overflow:visible; }
+  .swatch .name{ font-family:'Baloo 2', sans-serif; font-weight:600; font-size:.78rem; line-height:1.15; }
+  .swatch{ position:relative; }
+  .swatch.selected{
+    border-color: var(--hotpink);
+    box-shadow: 0 16px 34px rgba(255,31,143,0.45);
+    transform: translateY(-5px) scale(1.04);
+  }
+  .swatch.selected::after{
+    content:'✨'; position:absolute; top:-10px; right:-6px; font-size:1.1rem;
+    animation: star-twirl 1.6s ease-in-out infinite;
+  }
+  .swatch.selected .name{ color: var(--hotpink); }
+  .swatch.acc.selected{ border-color: var(--cyan); box-shadow: 0 16px 34px rgba(0,217,224,0.4); }
+  .swatch.acc.selected .name{ color:#0a8a90; }
+
+  footer{
+    position:relative; z-index:2;
+    text-align:center; padding: 20px 20px 60px;
+    color: rgba(255,248,236,0.4); font-size:.8rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="sparkle-layer"></div>
+<div class="decor-layer" id="decorLayer"></div>
+
+<header>
+  <div class="ribbon">✨ MIX. MATCH. SLAY. ✨</div>
+  <div class="shooting-star-wrap">
+    <svg viewBox="0 0 170 110" xmlns="http://www.w3.org/2000/svg">
+      <!-- sparkly trail -->
+      <circle class="trail-dot" cx="14" cy="78" r="3" fill="#FFD400" style="animation-delay:.1s"/>
+      <circle class="trail-dot" cx="32" cy="70" r="4" fill="#FF4FB8" style="animation-delay:.3s"/>
+      <circle class="trail-dot" cx="52" cy="60" r="5" fill="#00D9E0" style="animation-delay:.5s"/>
+      <path d="M62 56 Q88 44 108 38" stroke="rgba(255,255,255,0.55)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <circle class="trail-dot" cx="72" cy="50" r="3.5" fill="#fff" style="animation-delay:.2s"/>
+      <circle class="trail-dot" cx="92" cy="42" r="3" fill="#FFD400" style="animation-delay:.6s"/>
+      <!-- cute star body -->
+      <g class="star-body">
+        <path d="M132 4 L140 24 L162 30 L140 38 L132 60 L124 38 L102 30 L124 24 Z"
+              fill="#FFD400" stroke="#FF8FC7" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="132" cy="30" r="10" fill="#FFF3B0"/>
+        <circle cx="128" cy="28" r="1.6" fill="#2A0A4A"/>
+        <circle cx="136" cy="28" r="1.6" fill="#2A0A4A"/>
+        <path d="M127 33 Q132 37 137 33" stroke="#2A0A4A" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <circle cx="123" cy="32" r="2.6" fill="#FF9EC9" opacity="0.8"/>
+        <circle cx="141" cy="32" r="2.6" fill="#FF9EC9" opacity="0.8"/>
+      </g>
+    </svg>
+  </div>
+  <div class="eyebrow">✦ your closet, your rules ✦</div>
+  <h1>The Double Life Closet</h1>
+  <p class="sub">Pick a top, a bottom, and shoes off the rack — your look comes to life on stage in real time, disco lights and all! Add some sparkle with accessories, then hit the spotlight. 🪩✨</p>
+</header>
+
+<nav class="tabbar">
+  <a href="#tops">Tops</a>
+  <a href="#bottoms">Bottoms</a>
+  <a href="#shoes">Shoes</a>
+  <a href="#accessories">Accessories</a>
+  <a href="#stage-anchor">On Stage</a>
+</nav>
+
+<div class="studio">
+  <div class="racks">
+
+    <section class="rack-section" id="tops">
+      <div class="rack-head"><span class="num">1</span><h2>Tops Rack</h2><p>tap to try one on</p></div>
+      <div class="rack-rod"></div>
+      <div class="swatch-grid" id="topsGrid"></div>
+    </section>
+
+    <section class="rack-section" id="bottoms">
+      <div class="rack-head"><span class="num">2</span><h2>Bottoms Rack</h2><p>jeans, shorts &amp; skirts</p></div>
+      <div class="rack-rod"></div>
+      <div class="swatch-grid" id="bottomsGrid"></div>
+    </section>
+
+    <section class="rack-section" id="shoes">
+      <div class="rack-head"><span class="num">3</span><h2>Shoe Shelf</h2><p>stomp, strut, or skip</p></div>
+      <div class="rack-rod"></div>
+      <div class="swatch-grid" id="shoesGrid"></div>
+    </section>
+
+    <section class="rack-section" id="accessories">
+      <div class="rack-head"><span class="num">4</span><h2>Accessory Bin</h2><p>pick as many as you like</p></div>
+      <div class="rack-rod"></div>
+      <div class="swatch-grid" id="accGrid"></div>
+    </section>
+
+  </div>
+
+  <div class="stage-wrap" id="stage-anchor">
+    <div class="stage">
+      <div class="spotlight"></div>
+      <div class="stage-label">on stage</div>
+      <div class="stage-title" id="stageTitle">Your Look</div>
+      <div class="mannequin" id="mannequin"></div>
+      <ul class="stage-piecelist" id="pieceList">
+        <li class="empty">Pick a top to get started ✨</li>
+      </ul>
+      <div class="accessory-chips" id="accChips"></div>
+      <button class="go-btn" id="randomBtn">Surprise Me 🎲</button>
+      <div class="shuffle-row">
+        <button class="ghost-btn" id="clearBtn">Clear Outfit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>🪩 ✨ made for the girl with two closets and one spotlight ✨ 🪩</footer>
+
+<script>
+/* ===================== AMBIENT DECOR: confetti, mini disco balls, twirl stars ===================== */
+(function scatterDecor(){
+  const layer = document.getElementById('decorLayer');
+  const confettiColors = ['#FF1F8F','#FFD400','#00D9E0','#FF4FB8','#C9A6FF'];
+  const starGlyphs = ['✦','✧','⋆','✨'];
+  const starColors = ['#FFD400','#00D9E0','#FF4FB8','#fff'];
+
+  // falling glitter confetti
+  for(let i=0; i<26; i++){
+    const bit = document.createElement('div');
+    bit.className = 'confetti-bit';
+    const size = 5 + Math.random()*6;
+    bit.style.width = size + 'px';
+    bit.style.height = (size*0.4) + 'px';
+    bit.style.left = (Math.random()*100) + 'vw';
+    bit.style.background = confettiColors[i % confettiColors.length];
+    bit.style.animationDuration = (7 + Math.random()*8) + 's';
+    bit.style.animationDelay = (Math.random()*10) + 's';
+    bit.style.transform = `rotate(${Math.random()*360}deg)`;
+    layer.appendChild(bit);
+  }
+
+  // small drifting disco balls
+  for(let i=0; i<6; i++){
+    const ball = document.createElement('div');
+    ball.className = 'mini-ball';
+    const size = 18 + Math.random()*22;
+    ball.style.width = size + 'px';
+    ball.style.height = size + 'px';
+    ball.style.left = (Math.random()*92) + 'vw';
+    ball.style.top = (8 + Math.random()*80) + 'vh';
+    ball.style.opacity = 0.5 + Math.random()*0.4;
+    ball.style.animationDuration = (2 + Math.random()*2) + 's';
+    layer.appendChild(ball);
+  }
+
+  // twirling little stars
+  for(let i=0; i<16; i++){
+    const star = document.createElement('div');
+    star.className = 'twirl-star';
+    star.textContent = starGlyphs[i % starGlyphs.length];
+    star.style.left = (Math.random()*96) + 'vw';
+    star.style.top = (Math.random()*96) + 'vh';
+    star.style.fontSize = (0.8 + Math.random()*1.1) + 'rem';
+    star.style.color = starColors[i % starColors.length];
+    star.style.animationDuration = (2 + Math.random()*3) + 's';
+    star.style.animationDelay = (Math.random()*3) + 's';
+    layer.appendChild(star);
+  }
+})();
+
+/* ===================== GARMENT SVG ART (paths) ===================== */
+function shirtPath(color, accent){
+  return `<path d="M30 8 L20 0 L4 10 L10 24 L18 19 L18 56 L62 56 L62 19 L70 24 L76 10 L60 0 L50 8
+           Q40 14 30 8 Z" fill="${color}" stroke="rgba(42,10,74,0.3)" stroke-width="1.5"/>
+  ${accent ? `<circle cx="40" cy="20" r="2.4" fill="${accent}"/><circle cx="33" cy="28" r="2" fill="${accent}"/><circle cx="47" cy="30" r="2.2" fill="${accent}"/><circle cx="40" cy="38" r="2" fill="${accent}"/>` : ''}`;
+}
+function pantsPath(color){
+  return `<path d="M10 0 L70 0 L74 60 L52 60 L40 18 L28 60 L6 60 Z" fill="${color}" stroke="rgba(42,10,74,0.3)" stroke-width="1.5"/>`;
+}
+function shortsPath(color){
+  return `<path d="M10 0 L70 0 L72 30 L50 30 L40 14 L30 30 L8 30 Z" fill="${color}" stroke="rgba(42,10,74,0.3)" stroke-width="1.5"/>`;
+}
+function skirtPath(color){
+  return `<path d="M16 0 L64 0 L76 34 L4 34 Z" fill="${color}" stroke="rgba(42,10,74,0.3)" stroke-width="1.5"/>`;
+}
+function jacketPath(color){
+  return `<path d="M28 6 L18 0 L2 12 L8 26 L16 21 L14 58 L36 58 L38 30 L42 30 L44 58 L66 58 L64 21 L72 26 L78 12 L62 0 L52 6
+           Q40 12 28 6 Z" fill="none" stroke="${color}" stroke-width="6" stroke-linejoin="round"/>`;
+}
+function bootsPath(color){
+  return `<path d="M4 0 L18 0 L18 20 L26 20 L30 30 L0 30 L0 8 Q0 0 4 0 Z" fill="${color}" stroke="rgba(42,10,74,0.3)" stroke-width="1.5"/>
+          <path d="M44 0 L58 0 L58 20 L66 20 L70 30 L40 30 L40 8 Q40 0 44 0 Z" fill="${color}" stroke="rgba(42,10,74,0.3)" stroke-width="1.5"/>`;
+}
+function heelsPath(color){
+  return `<path d="M2 10 Q2 2 12 2 L20 2 L20 12 L8 16 L4 26 L0 24 Z" fill="${color}" stroke="rgba(42,10,74,0.3)" stroke-width="1.2"/>
+          <path d="M42 10 Q42 2 52 2 L60 2 L60 12 L48 16 L44 26 L40 24 Z" fill="${color}" stroke="rgba(42,10,74,0.3)" stroke-width="1.2"/>`;
+}
+function sneakersPath(color, accent){
+  return `<path d="M0 18 Q0 8 12 8 L22 8 L30 16 L34 16 L34 24 L0 24 Z" fill="${color}" stroke="rgba(42,10,74,0.3)" stroke-width="1.5"/>
+          <path d="M40 18 Q40 8 52 8 L62 8 L70 16 L74 16 L74 24 L40 24 Z" fill="${color}" stroke="rgba(42,10,74,0.3)" stroke-width="1.5"/>
+          <rect x="4" y="20" width="26" height="4" rx="2" fill="${accent}"/><rect x="44" y="20" width="26" height="4" rx="2" fill="${accent}"/>`;
+}
+function sandalsPath(color){
+  return `<ellipse cx="14" cy="20" rx="14" ry="7" fill="${color}" opacity="0.85"/><path d="M14 4 L14 16" stroke="${color}" stroke-width="3"/>
+          <ellipse cx="54" cy="20" rx="14" ry="7" fill="${color}" opacity="0.85"/><path d="M54 4 L54 16" stroke="${color}" stroke-width="3"/>`;
+}
+function bottomShapeFor(kind, color){
+  if(kind === 'shorts') return shortsPath(color);
+  if(kind === 'skirt') return skirtPath(color);
+  return pantsPath(color);
+}
+function shoeShapeFor(kind, color){
+  if(kind === 'heels') return heelsPath(color);
+  if(kind === 'sneakers') return sneakersPath(color, '#fff8ec');
+  if(kind === 'sandals') return sandalsPath(color);
+  return bootsPath(color);
+}
+
+/* swatch icon (single garment, used in the racks) */
+function swatchSVG(kind, role, color, accent){
+  let inner, vb;
+  if(role === 'top'){ inner = shirtPath(color, accent); vb = '0 -2 80 60'; }
+  else if(role === 'bottom'){ inner = bottomShapeFor(kind, color); vb = '0 0 80 60'; }
+  else { inner = shoeShapeFor(kind, color); vb = '0 0 80 30'; }
+  return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+}
+
+/* full mannequin combining current selections */
+function mannequinSVG(state){
+  const parts = [];
+  parts.push(`<ellipse cx="100" cy="290" rx="70" ry="10" fill="rgba(0,0,0,0.35)"/>`);
+  // head + body base
+  parts.push(`<circle cx="100" cy="34" r="20" fill="#3a1166" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>`);
+  parts.push(`<rect x="92" y="52" width="16" height="20" fill="#3a1166"/>`);
+  if(state.top){
+    parts.push(`<g transform="translate(58,58) scale(1.05)">${shirtPath(state.top.color, state.top.accent)}</g>`);
+  } else {
+    parts.push(`<rect x="70" y="58" width="60" height="70" rx="14" fill="#3a1166" opacity="0.5"/>`);
+  }
+  if(state.bottom){
+    parts.push(`<g transform="translate(60,128)">${bottomShapeFor(state.bottom.kind, state.bottom.color)}</g>`);
+  } else {
+    parts.push(`<rect x="72" y="128" width="56" height="70" rx="10" fill="#3a1166" opacity="0.5"/>`);
+  }
+  if(state.shoes){
+    parts.push(`<g transform="translate(55,260)">${shoeShapeFor(state.shoes.kind, state.shoes.color)}</g>`);
+  } else {
+    parts.push(`<rect x="65" y="262" width="70" height="18" rx="8" fill="#3a1166" opacity="0.5"/>`);
+  }
+  return `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">${parts.join('')}</svg>`;
+}
+
+/* ===================== DATA ===================== */
+const tops = [
+  {name:'Sequin Halter', color:'#FF1F8F', accent:'#FFD400'},
+  {name:'Graphic Tee', color:'#00D9E0', accent:'#fff'},
+  {name:'Velvet Bustier', color:'#2A0A4A', accent:'#FF4FB8'},
+  {name:'Cozy Knit Sweater', color:'#C9A6FF', accent:null},
+  {name:'Crop Tank', color:'#FFD400', accent:'#2A0A4A'},
+  {name:'Striped Tee', color:'#FFF8EC', accent:'#00D9E0'},
+  {name:'Pastel Graphic Tee', color:'#FFB6E6', accent:'#fff'},
+  {name:'Oversized Turtleneck', color:'#7a5cff', accent:null},
+];
+const bottoms = [
+  {name:'Studded Skinny Jeans', kind:'pants', color:'#2A0A4A'},
+  {name:'Denim Shorts', kind:'shorts', color:'#3a6bd8'},
+  {name:'Faux-Leather Mini Skirt', kind:'skirt', color:'#1b0e2e'},
+  {name:'Wide-Leg Cargos', kind:'pants', color:'#5b5040'},
+  {name:'Plaid Mini Skirt', kind:'skirt', color:'#b3304a'},
+  {name:'Pajama Shorts', kind:'shorts', color:'#ff8fc7'},
+  {name:'Straight Jeans', kind:'pants', color:'#4a6fa5'},
+  {name:'Sequin Mini Skirt', kind:'skirt', color:'#FFD400'},
+];
+const shoes = [
+  {name:'Platform Boots', kind:'boots', color:'#2A0A4A'},
+  {name:'Strappy Heels', kind:'heels', color:'#FFD400'},
+  {name:'Chunky Sneakers', kind:'sneakers', color:'#FF1F8F'},
+  {name:'Woven Sandals', kind:'sandals', color:'#00D9E0'},
+  {name:'Combat Boots', kind:'boots', color:'#1b0e2e'},
+  {name:'Glitter Sneakers', kind:'sneakers', color:'#C9A6FF'},
+];
+const accessories = [
+  {name:'Star Sunglasses', emoji:'🕶️'},
+  {name:'Choker Necklace', emoji:'📿'},
+  {name:'Hoop Earrings', emoji:'💫'},
+  {name:'Beanie', emoji:'🧢'},
+  {name:'Mini Purse', emoji:'👛'},
+  {name:'Layered Bracelets', emoji:'✨'},
+  {name:'Scrunchie', emoji:'🎀'},
+  {name:'Wide-Brim Hat', emoji:'👒'},
+];
+
+/* ===================== STATE & RENDER ===================== */
+const state = { top:null, bottom:null, shoes:null, accessories: new Set() };
+
+function buildGrid(containerId, items, role, onPick){
+  const grid = document.getElementById(containerId);
+  items.forEach((item, idx)=>{
+    const card = document.createElement('div');
+    card.className = 'swatch';
+    card.innerHTML = `
+      <div class="hook"></div>
+      <div class="art">${swatchSVG(item.kind, role, item.color, item.accent)}</div>
+      <div class="name">${item.name}</div>
+    `;
+    card.addEventListener('click', ()=>{
+      grid.querySelectorAll('.swatch').forEach(s=>s.classList.remove('selected'));
+      card.classList.add('selected');
+      onPick(item);
+      renderStage();
+    });
+    grid.appendChild(card);
+  });
+}
+
+function buildAccGrid(){
+  const grid = document.getElementById('accGrid');
+  accessories.forEach(item=>{
+    const card = document.createElement('div');
+    card.className = 'swatch acc';
+    card.innerHTML = `
+      <div class="hook"></div>
+      <div class="art" style="display:flex;align-items:center;justify-content:center;font-size:2.1rem;">${item.emoji}</div>
+      <div class="name">${item.name}</div>
+    `;
+    card.addEventListener('click', ()=>{
+      if(state.accessories.has(item.name)){
+        state.accessories.delete(item.name);
+        card.classList.remove('selected');
+      } else {
+        state.accessories.add(item.name);
+        card.classList.add('selected');
+      }
+      renderStage();
+    });
+    grid.appendChild(card);
+  });
+}
+
+buildGrid('topsGrid', tops, 'top', (item)=>{ state.top = item; });
+buildGrid('bottomsGrid', bottoms, 'bottom', (item)=>{ state.bottom = item; });
+buildGrid('shoesGrid', shoes, 'shoes', (item)=>{ state.shoes = item; });
+buildAccGrid();
+
+const titlePool = ['Your Look','Looking Stage Ready','Total Triple Threat','Mic-Drop Worthy','Camera Ready','Hallway Headliner'];
+
+function renderStage(){
+  document.getElementById('mannequin').innerHTML = mannequinSVG(state);
+
+  const list = document.getElementById('pieceList');
+  list.innerHTML = '';
+  const rows = [
+    ['Top', state.top ? state.top.name : null],
+    ['Bottom', state.bottom ? state.bottom.name : null],
+    ['Shoes', state.shoes ? state.shoes.name : null],
+  ];
+  let anySelected = false;
+  rows.forEach(([role, name])=>{
+    if(name) anySelected = true;
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="role">${role}</span><span>${name ? name : '—'}</span>`;
+    list.appendChild(li);
+  });
+  if(!anySelected){
+    list.innerHTML = '<li class="empty">Pick a top to get started ✨</li>';
+  }
+
+  const chipsWrap = document.getElementById('accChips');
+  chipsWrap.innerHTML = '';
+  state.accessories.forEach(name=>{
+    const span = document.createElement('span');
+    span.textContent = name;
+    chipsWrap.appendChild(span);
+  });
+
+  const title = document.getElementById('stageTitle');
+  if(state.top && state.bottom && state.shoes){
+    title.textContent = titlePool[Math.floor(Math.random()*titlePool.length)];
+  } else {
+    title.textContent = 'Your Look';
+  }
+}
+
+document.getElementById('clearBtn').addEventListener('click', ()=>{
+  state.top = null; state.bottom = null; state.shoes = null; state.accessories.clear();
+  document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('selected'));
+  renderStage();
+});
+
+document.getElementById('randomBtn').addEventListener('click', ()=>{
+  const pickRandom = (arr)=> arr[Math.floor(Math.random()*arr.length)];
+  state.top = pickRandom(tops);
+  state.bottom = pickRandom(bottoms);
+  state.shoes = pickRandom(shoes);
+  state.accessories.clear();
+  const shuffledAcc = [...accessories].sort(()=>0.5-Math.random()).slice(0, 2 + Math.floor(Math.random()*2));
+  shuffledAcc.forEach(a=>state.accessories.add(a.name));
+
+  document.querySelectorAll('#topsGrid .swatch').forEach((el,i)=> el.classList.toggle('selected', tops[i]===state.top));
+  document.querySelectorAll('#bottomsGrid .swatch').forEach((el,i)=> el.classList.toggle('selected', bottoms[i]===state.bottom));
+  document.querySelectorAll('#shoesGrid .swatch').forEach((el,i)=> el.classList.toggle('selected', shoes[i]===state.shoes));
+  document.querySelectorAll('#accGrid .swatch').forEach((el,i)=> el.classList.toggle('selected', state.accessories.has(accessories[i].name)));
+
+  renderStage();
+});
+
+renderStage();
+</script>
+</body>
+</html>
